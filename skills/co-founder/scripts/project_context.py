@@ -27,9 +27,19 @@ INVENTORY_SUFFIXES = ASSET_SUFFIXES - {'.json','.md'}
 class ProjectError(ValueError):
     pass
 
+# macOS ships /var and /tmp as OS-owned links to /private/var and /private/tmp, and the
+# system temp folder lives under /var. These two exact links are the only ones accepted.
+SYSTEM_LINKS = {'/var': '/private/var', '/tmp': '/private/tmp'} if sys.platform == 'darwin' else {}
+
+def system_link(component):
+    target = SYSTEM_LINKS.get(str(component))
+    return target is not None and os.path.realpath(component) == target
+
 def plain_path(value):
     p = Path(value).expanduser().absolute()
     for component in [p, *p.parents]:
+        if system_link(component):
+            continue
         if component.is_symlink() or (hasattr(component, 'is_junction') and component.is_junction()):
             raise ProjectError(f'Linked path not permitted: {component}')
     return p
