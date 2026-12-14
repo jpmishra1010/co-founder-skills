@@ -3,7 +3,7 @@ name: co-founder-decide
 description: Use Co-founder decide in Claude Code or Codex to challenge an idea and research the smallest worthwhile move. Reads the shared Co-founder workflow; no automatic external actions.
 license: MIT
 metadata:
-  version: "1.1.1"
+  version: "1.2.0"
 ---
 # Co-founder: Challenge an idea and research the smallest worthwhile move
 

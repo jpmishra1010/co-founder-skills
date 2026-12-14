@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.2.0 — 2026-12-14
 
 - Added a `finance` workflow (cash, runway scenarios, revenue health, pricing,
   recurring spend, collections drafts, professional-question packets) with its
@@ -16,8 +16,15 @@
 - Rewrote the README title and opening and the skill descriptions so they say
   plainly which hosts the pack serves. Fixed the wrapper description grammar.
 - Install commands now name the published repository `jpmishra1010/co-founder-skills`.
-- Added a proposed static landing page and an owner-approval launch checklist under
-  `docs/site/`. Neither is published, and no search ranking is claimed.
+- Added a static landing page and an owner-approval launch checklist under
+  `docs/site/`. The landing page is published on GitHub Pages; no search ranking is
+  claimed.
+- Fixed: on macOS, output paths in the system temp folder were rejected as linked
+  paths, because `/var` and `/tmp` are OS-owned links to `/private`. Only those two
+  exact links are now accepted, on macOS only; every other symlink or junction is
+  still rejected. The macOS CI job passes again.
+- Contributor docs now name the actual validation script, `scripts/validate.py`.
+- Regenerated `FILE_MANIFEST.json` for this release.
 
 ## 1.1.1 — 2026-09-23
 

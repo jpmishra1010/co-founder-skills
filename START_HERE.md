@@ -1,4 +1,4 @@
-# Start here — Co-founder 1.1.1
+# Start here — Co-founder 1.2.0
 
 ## 1. Keep your existing subscription
 

@@ -8,7 +8,7 @@ assets, downloaded reference media, font binaries, access tokens, or local logs.
 
 Keep the entry skill small. Put conditional guidance in workflow/reference files.
 Do not create always-on agent teams, automatic publishing, or tool grants.
-Run `python scripts/validate_pack.py` and `python -m unittest discover -s tests -v`.
+Run `python scripts/validate.py` and `python -m unittest discover -s tests -v`.
 For media changes run the documented local browser smoke tests; do not claim
 visual or playback review from code alone. Preserve installation/uninstallation
 safety and test adversarial paths. Every factual external claim needs a source.

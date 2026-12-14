@@ -3,7 +3,7 @@ name: co-founder
 description: Co-founder skill for Claude Code and Codex. Use when the user invokes Co-founder or asks for connected solo-founder help across product decisions, implementation, quality, design, support, sales, finance, marketing, and content. Routes to one relevant workflow; does not launch an agent team.
 license: MIT
 metadata:
-  version: "1.1.1"
+  version: "1.2.0"
 ---
 # Co-founder
 

@@ -4,7 +4,7 @@ Open an issue describing a reproducible founder problem before adding a role.
 Prefer a better existing workflow over more agents. Keep default context small.
 
 1. Make a focused branch and add regression tests for helper changes.
-2. Run `python scripts/validate_pack.py` and `python -m unittest discover -s tests -v`.
+2. Run `python scripts/validate.py` and `python -m unittest discover -s tests -v`.
 3. Include the exact environment, commands, and results in your pull request.
 4. For visual changes include original before/after previews and crop/overflow
    results. Do not commit copied brand references, private context, or fonts.
