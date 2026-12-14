@@ -3,7 +3,7 @@ name: co-founder-ui-polish
 description: Use Co-founder ui-polish in Claude Code or Codex to improve existing product UI with category-aware visual craft. Reads the shared Co-founder workflow; no automatic external actions.
 license: MIT
 metadata:
-  version: "1.1.1"
+  version: "1.2.0"
 ---
 # Co-founder: Improve existing product UI with category-aware visual craft
 
