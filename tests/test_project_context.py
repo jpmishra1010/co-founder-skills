@@ -80,6 +80,19 @@ class ProjectTests(unittest.TestCase):
  def test_changed_asset(self):
   (self.root/'assets/logo.svg').write_text('changed')
   with self.assertRaises(pc.ProjectError):pc.bundle(self.root,'post')
+ def test_system_temp_path_allowed(self):
+  # Unresolved on purpose: on macOS this goes through the OS-owned /var link.
+  with tempfile.TemporaryDirectory() as tmp:
+   p=Path(tmp)/'post.html';self.assertEqual(pc.plain_path(p),p.absolute())
+ def test_user_link_under_temp_rejected(self):
+  with tempfile.TemporaryDirectory() as tmp:
+   link=Path(tmp)/'link'
+   try:link.symlink_to(self.root,target_is_directory=True)
+   except OSError:self.skipTest('symlink unavailable')
+   with self.assertRaises(pc.ProjectError):pc.plain_path(link/'post.html')
+ def test_only_exact_system_links(self):
+  self.assertFalse(pc.system_link(self.root))
+  self.assertFalse(pc.system_link(Path('/var/folders')))
  def test_unapproved_asset(self):
   p=self.read('assets.json');p['assets'][0]['status']='candidate';self.update('assets.json',p)
   with self.assertRaises(pc.ProjectError):pc.bundle(self.root,'post')
